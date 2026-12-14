@@ -138,6 +138,15 @@
       "difficulty": "facile",
       "vegetarian": true,
       "id": "bcuC1Ko-qq0"
+    },
+    {
+      "title": "test",
+      "minutes": 2,
+      "servings": 2,
+      "categoryId": "5",
+      "difficulty": "facile",
+      "vegetarian": false,
+      "id": "E1ev1h8YNvE"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

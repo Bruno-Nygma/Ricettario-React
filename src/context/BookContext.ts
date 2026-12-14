@@ -95,9 +95,9 @@ export function usePlan(recipes: Recipe[]) {
     selectDay(day)
   }
 
-  // Parto dal catalogo così, anche se preparo gli arrosticini due volte, conto i loro 30 minuti una volta sola.
   const week = recipes.filter(recipe => inWeek(recipe.id))
-  const total = week.reduce((sum, recipe) => sum + recipe.minutes, 0)
+  const meals = weekKeys.flatMap(ids)
+  const total = meals.reduce((sum, id) => sum + (recipes.find(recipe => recipe.id === id)?.minutes ?? 0), 0)
 
   const range = shortDate(days[0]) + ' – ' + shortDate(days[6])
   const label = week.length === 1 ? 'ricetta' : 'ricette'
