@@ -27,9 +27,6 @@ const RecipePage = ({ create = false }: { create?: boolean }) => {
   return (
     <div className="w-full max-w-md mx-auto py-8">
       <div className="flex items-center gap-3 mb-4">
-        <Link to="/ricette" aria-label="Tutte le ricette">
-          <Button variant="secondary" onlyIcon tabIndex={-1}><ArrowLeft /></Button>
-        </Link>
         <h1 className="font-bold text-4xl wrap-anywhere">
           {create ? 'Nuova ricetta' : editing ? 'Modifica ricetta' : recipe?.title}
         </h1>
