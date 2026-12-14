@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
-import { Link, useNavigate, useParams } from 'react-router'
-import { ArrowLeft, Pencil, Trash2 } from 'lucide-react'
+import { useNavigate, useParams } from 'react-router'
+import { Pencil, Trash2 } from 'lucide-react'
 import { useBook } from '../context/BookContext'
 import Button from '../components/Button'
 import RecipeForm from '../components/RecipeForm'

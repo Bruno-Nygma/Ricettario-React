@@ -9,7 +9,8 @@ type Book = {
   plan: ReturnType<typeof usePlan>
   saved: (recipe: Recipe) => void
   askDelete: (recipe: Recipe) => void
-  deleting: string
+  deleting: string,
+  setSaving: (saving: boolean) => void
 }
 
 export const BookContext = createContext<Book | null>(null)

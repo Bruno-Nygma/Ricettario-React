@@ -20,6 +20,7 @@ const MainLayout = () => {
   const [confirm, setConfirm] = useState<Recipe | null>(null)
   const [deleting, setDeleting] = useState('')
   const [error, setError] = useState('')
+  const [saving, setSaving] = useState(false)
   const navigate = useNavigate()
   const { pathname } = useLocation()
 
@@ -66,11 +67,11 @@ const MainLayout = () => {
   }
 
   const summary = `${plan.week.length} ${plan.label} · ${plan.total} min`
-  const book = { recipes, categories, plan, saved, askDelete: setConfirm, deleting }
+  const book = { recipes, categories, plan, saved, askDelete: setConfirm, deleting, setSaving }
 
   // Tengo l'intestazione fuori da Routes perché deve restare visibile anche quando cambio pagina.
   return <div className={cn('min-h-screen pb-12 bg-white text-gray-900', dark && 'dark scheme-dark bg-gray-900 text-gray-100')}>
-    <header className="border-b border-gray-300" inert={!!deleting}>
+    <header className="border-b border-gray-300" inert={!!deleting || saving}>
       <div className="max-w-6xl mx-auto p-4 flex flex-wrap items-center justify-between gap-4">
         <Link className="flex items-center gap-2 font-bold text-2xl" to="/"><img src="/pentola.svg" alt="" width="40" height="40" />Ricettario</Link>
         <nav className="flex gap-2 font-semibold">

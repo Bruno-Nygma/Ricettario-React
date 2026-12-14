@@ -30,7 +30,7 @@ function validate(values: RecipeInput) {
 }
 
 const RecipeForm = ({ recipe, done, cancel, onBusy }: RecipeFormProps) => {
-  const { categories, saved } = useBook()
+    const { categories, saved, setSaving } = useBook()
   const [values, setValues] = useState<RecipeInput>(recipe ?? emptyValues)
   const [errors, setErrors] = useState<Errors>({})
   const [isSubmitting, setIsSubmitting] = useState(false)
@@ -47,6 +47,7 @@ const RecipeForm = ({ recipe, done, cancel, onBusy }: RecipeFormProps) => {
     if (Object.keys(found).length) return
 
     setIsSubmitting(true)
+    setSaving(true)
     onBusy?.(true)
     try {
       const result = await saveRecipe({ ...values, title: values.title.trim() }, recipe?.id)
@@ -56,6 +57,7 @@ const RecipeForm = ({ recipe, done, cancel, onBusy }: RecipeFormProps) => {
       setErrors({ server: 'Salvataggio non riuscito. Controlla il server e riprova.' })
     } finally {
       setIsSubmitting(false)
+      setSaving(false)
       onBusy?.(false)
     }
   }
